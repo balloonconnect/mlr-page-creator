@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>MLR Page Capture</title>
+<style>
+:root{color-scheme:light dark;--bd:#c9ccd3;--fg:#1c1d21;--fg2:#6b6f7a;--bg:#fff;--bg2:#f3f4f7;--ac:#0d6efd}
+@media (prefers-color-scheme:dark){:root{--bd:#3a3d45;--fg:#eceef2;--fg2:#9a9ea9;--bg:#1b1c20;--bg2:#25272c}}
+body{margin:0;font:14px/1.45 system-ui,sans-serif;background:var(--bg2);color:var(--fg)}
+main{max-width:720px;margin:24px auto;background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:22px}
+h1{font-size:20px;margin:0 0 4px}.hint{color:var(--fg2);font-size:12.5px}
+input[type=text],input[type=number]{font:inherit;padding:7px 8px;border:1px solid var(--bd);border-radius:6px;background:var(--bg);color:var(--fg);width:100%;box-sizing:border-box}
+label{display:block;font-size:12.5px;color:var(--fg2);margin:10px 0 3px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+button{font:inherit;padding:8px 14px;border-radius:6px;border:1px solid var(--bd);background:var(--bg);color:var(--fg);cursor:pointer}
+button.p{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:600}button:disabled{opacity:.5;cursor:default}
+.bar{height:8px;background:var(--bg2);border-radius:4px;overflow:hidden;margin:10px 0}.bar i{display:block;height:100%;background:var(--ac);width:0}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:10px 0}.stat{background:var(--bg2);border-radius:8px;padding:8px;text-align:center}.stat b{display:block;font-size:18px}.stat span{font-size:11px;color:var(--fg2)}
+pre{background:var(--bg2);border-radius:8px;padding:8px;max-height:150px;overflow:auto;font-size:12px;white-space:pre-wrap}
+.msg{padding:8px 10px;border-radius:8px;margin:8px 0;font-size:13px}.err{background:#fde8e8;color:#8a1c1c}.ok{background:#e4f6ea;color:#17602f}.warn{background:#fff3d6;color:#6b4a00}
+details{margin:12px 0}summary{cursor:pointer;color:var(--fg2)}.row{display:flex;gap:10px;align-items:center;margin-top:8px}.row label{margin:0;display:inline}
+</style></head><body><main>
+<h1>MLR Page Capture</h1>
+<p class="hint">Reads one website (internal pages only – external links are recorded, never opened), screenshots desktop, tablet and mobile with menus, popups and other interactions, then gives you ONE zip to drop into the MLR Page Creator Figma plugin. Forms are never submitted.</p>
+<div id="s1">
+  <label for="url">Homepage URL</label><input id="url" type="text" placeholder="https://example.com"/>
+  <label>Devices to capture</label>
+  <div class="row" id="devs"><input id="d_desktop" type="checkbox" checked/><label for="d_desktop">Desktop</label><input id="d_tablet" type="checkbox" checked/><label for="d_tablet">Tablet</label><input id="d_mobile" type="checkbox" checked/><label for="d_mobile">Mobile</label></div>
+  <label>Colour mode (if the website has light and dark)</label>
+  <div class="row"><input id="t_light" type="checkbox" checked/><label for="t_light">Light</label><input id="t_dark" type="checkbox"/><label for="t_dark">Dark</label></div>
+  <details><summary>Options</summary>
+    <div class="grid"><div><label>Crawl depth</label><input id="o_depth" type="number" value="5"/></div><div><label>Maximum pages</label><input id="o_pages" type="number" value="50"/></div><div><label>Timeout (s)</label><input id="o_timeout" type="number" value="30"/></div><div><label>Delay (ms)</label><input id="o_delay" type="number" value="500"/></div></div>
+    <div class="grid"><div><label>Desktop width</label><input id="o_dw" type="number" value="1440"/></div><div><label>Desktop height</label><input id="o_dh" type="number" value="900"/></div><div><label>Tablet width</label><input id="o_tw" type="number" value="768"/></div><div><label>Tablet height</label><input id="o_th" type="number" value="1024"/></div><div><label>Mobile width</label><input id="o_mw" type="number" value="390"/></div><div><label>Mobile height</label><input id="o_mh" type="number" value="844"/></div></div>
+    <div class="row"><input id="o_robots" type="checkbox" checked/><label for="o_robots">Respect robots.txt</label></div>
+    <div class="row"><input id="o_inter" type="checkbox" checked/><label for="o_inter">Capture interactions (menus, popups, tabs, accordions…)</label></div>
+    <div class="row"><input id="o_png" type="checkbox"/><label for="o_png">Lossless PNG instead of JPG 95% (much larger)</label></div>
+  </details>
+  <div id="err"></div>
+  <button class="p" id="start">Start Website Scan</button>
+</div>
+<div id="s2" hidden>
+  <div class="bar"><i id="bar"></i></div><div><b id="now">Starting…</b></div>
+  <div class="stats"><div class="stat"><b id="sP">0</b><span>Pages</span></div><div class="stat"><b id="sS">0</b><span>Screens</span></div><div class="stat"><b id="sI">0</b><span>Interactions</span></div><div class="stat"><b id="sX">0</b><span>External</span></div><div class="stat"><b id="sF">0</b><span>Not tested</span></div></div>
+  <pre id="log"></pre><div id="done"></div>
+  <button id="cancel">Cancel (keep what is captured)</button> <button class="p" id="dl" hidden>Download package (zip)</button> <button id="again" hidden>Scan another website</button>
+</div>
+<script src="app.js"></script></main></body></html>

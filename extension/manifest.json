@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "MLR Page Capture",
+  "version": "1.0.0",
+  "description": "Reads one website (internal pages only), screenshots desktop, tablet and mobile with menus and popups, and exports a package for the MLR Page Creator Figma plugin.",
+  "permissions": [
+    "tabs",
+    "scripting",
+    "webRequest",
+    "declarativeNetRequest"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "MLR Page Capture"
+  },
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  }
+}
